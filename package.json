@@ -1,0 +1,14 @@
+{
+  "name": "indices-lens",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,WEB -c cyan,green \"npm --workspace=packages/server run dev\" \"npm --workspace=packages/web run dev\"",
+    "build": "npm --workspace=packages/server run build && npm --workspace=packages/web run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
